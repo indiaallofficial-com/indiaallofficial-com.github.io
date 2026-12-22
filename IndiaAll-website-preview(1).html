@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>IndiaAll – India's Own Video Platform</title>
+<style>
+:root{--blue:#123c9b;--saffron:#ff8a18;--green:#138b45;--ink:#172033;--muted:#6c7485;--line:#e8ebf1;--bg:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Telugu",sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.top{height:68px;display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+.menu{font-size:24px;background:none;color:#27344b}.brand{display:flex;align-items:center;gap:9px;min-width:205px;text-decoration:none;color:inherit}
+.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--saffron) 0 33%,#fff 33% 66%,var(--green) 66%);display:grid;place-items:center;box-shadow:0 3px 10px #0002}
+.logo span{background:#fff;color:var(--blue);font-size:21px;font-weight:900;border-radius:50%;width:27px;height:27px;display:grid;place-items:center}
+.brandname{font-size:25px;font-weight:900;letter-spacing:-1px;color:var(--blue)}.brandname b{color:var(--saffron)}.tag{font-size:10px;color:#5d6473;margin-top:1px}
+.search{display:flex;max-width:610px;flex:1;margin:auto;height:42px}.search input{flex:1;min-width:0;border:1px solid #d9deea;border-radius:22px 0 0 22px;padding:0 18px;outline:none}.search button{width:62px;border:1px solid #d9deea;border-left:0;border-radius:0 22px 22px 0;background:#f5f7fb;font-size:18px}
+.actions{display:flex;gap:12px;align-items:center}.round{width:39px;height:39px;border-radius:50%;background:#f2f5fa;color:#26334a;font-size:18px}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f6a04d,#143f9b);color:white;display:grid;place-items:center;font-weight:bold}
+.layout{display:flex;max-width:1600px;margin:auto}.side{width:220px;padding:18px 12px;flex-shrink:0;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto}
+.navitem{display:flex;align-items:center;gap:18px;padding:12px 14px;border-radius:11px;color:#29354a;font-size:14px;margin:3px 0;background:transparent;text-align:left;width:100%}.navitem.active{background:#eef3ff;color:var(--blue);font-weight:700}.navitem .ico{font-size:19px;width:23px;text-align:center}.side hr{border:0;border-top:1px solid var(--line);margin:13px 7px}.side small{color:var(--muted);padding:0 14px}
+main{min-width:0;flex:1;padding:18px 24px 90px}.tabs{display:flex;gap:9px;overflow:auto;padding:0 0 17px;scrollbar-width:none}.chip{white-space:nowrap;padding:9px 16px;border-radius:20px;background:#f1f3f7;color:#30394a;font-size:13px}.chip.selected{background:var(--blue);color:white}
+.hero{border-radius:17px;overflow:hidden;min-height:190px;display:flex;align-items:center;justify-content:space-between;padding:24px 5%;background:linear-gradient(105deg,#ff941e,#fff 42%,#15924b);position:relative;color:#102f7b;margin-bottom:24px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff2,transparent 60%);pointer-events:none}.hero-copy{z-index:1}.hero h1{font-size:clamp(30px,4vw,49px);margin:0;font-weight:900;letter-spacing:-1.5px}.hero h1 span{color:var(--saffron)}.hero p{font-size:15px;font-weight:700;margin:5px 0 14px}.hero .cta{background:var(--blue);color:white;border-radius:22px;padding:10px 19px;font-weight:700}.hero-art{font-size:76px;filter:drop-shadow(0 5px 4px #0002);z-index:1}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 13px}.section-head h2{font-size:21px;margin:0}.see{background:none;color:var(--blue);font-weight:700}
+.shorts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.short{min-width:0;cursor:pointer}.short img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:13px;background:#e9edf4}.short strong{display:block;font-size:13px;line-height:1.35;margin:7px 2px 4px}.short small{color:var(--muted);font-size:11px;margin-left:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}.video{min-width:0;cursor:pointer}.thumb{position:relative}.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:13px;background:#e9edf4;display:block}.duration{position:absolute;right:8px;bottom:8px;background:#111d;color:white;padding:3px 6px;border-radius:5px;font-size:11px}
+.meta{display:flex;gap:10px;padding-top:10px}.channelpic{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#e8edf6;flex-shrink:0}.vtitle{font-size:14px;font-weight:700;line-height:1.35;margin:0 0 5px}.details{font-size:12px;color:var(--muted);line-height:1.5}
+.creator{margin-top:25px;background:#f4f7ff;border:1px solid #e3eaff;border-radius:15px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}.creator h3{margin:0 0 5px}.creator p{margin:0;color:var(--muted);font-size:13px}.creator button{background:var(--blue);color:white;border-radius:22px;padding:10px 17px;font-weight:700;white-space:nowrap}
+.mobilebar{display:none}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:11px 17px;border-radius:25px;font-size:13px;display:none;z-index:30}
+@media(max-width:1000px){.side{width:185px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shorts{grid-template-columns:repeat(4,minmax(0,1fr))}.short:nth-child(5){display:none}}
+@media(max-width:700px){.top{height:58px;padding:0 12px;gap:10px}.brand{min-width:0}.brandname{font-size:21px}.tag{display:none}.logo{width:36px;height:36px}.search{max-width:none;margin-left:auto;flex:0 1 42px}.search input{display:none}.search button{width:40px;border:0;border-radius:50%;background:#f2f5fa}.actions{gap:6px}.actions .hide-mobile{display:none}.side{display:none}main{padding:13px 12px 88px}.tabs{padding-bottom:13px}.hero{min-height:150px;padding:18px 17px}.hero h1{font-size:30px}.hero p{font-size:12px}.hero-art{font-size:53px}.shorts{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.short:nth-child(n+3){display:none}.grid{grid-template-columns:1fr;gap:20px}.thumb img{aspect-ratio:16/9}.creator{padding:14px}.creator h3{font-size:15px}.creator p{font-size:11px}.creator button{padding:9px 12px;font-size:12px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;height:62px;background:#fff;border-top:1px solid var(--line);justify-content:space-around;align-items:center;z-index:15}.mobilebar button{background:none;color:#5e687b;font-size:10px;display:flex;flex-direction:column;gap:3px;align-items:center}.mobilebar b{font-size:20px}.mobilebar .active{color:var(--blue);font-weight:700}.mobilebar .plus{background:linear-gradient(120deg,var(--saffron),var(--green));color:white;width:42px;height:42px;border-radius:50%;font-size:24px;display:grid;place-items:center}}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="menu" aria-label="Menu" onclick="toast('మెనూ త్వరలో అందుబాటులో ఉంటుంది')">☰</button>
+<a class="brand" href="#" onclick="return false"><div class="logo"><span>▶</span></div><div><div class="brandname">India<b>All</b></div><div class="tag">Together for a Digital India</div></div></a>
+<form class="search" onsubmit="event.preventDefault();searchVideos()"><input id="search" placeholder="వీడియోలను వెతకండి..." aria-label="Search"><button type="submit">⌕</button></form>
+<div class="actions"><button class="round hide-mobile" onclick="toast('నోటిఫికేషన్లు త్వరలో')">♧</button><button class="round" onclick="toast('ప్రొఫైల్ లాగిన్ త్వరలో')">☺</button><div class="avatar">IA</div></div>
+</header>
+<div class="layout">
+<aside class="side">
+<button class="navitem active" onclick="setNav(this)"> <span class="ico">⌂</span> హోమ్</button>
+<button class="navitem" onclick="setNav(this)"><span class="ico">▶</span> Shorts</button>
+<button class="navitem" onclick="setNav(this)"><span class="ico">▣</span> వీడియోలు</button>
+<button class="navitem" onclick="setNav(this)"><span class="ico">◉</span> లైవ్</button>
+<hr><button class="navitem" onclick="toast('లాగిన్ చేసిన తర్వాత మీ ఛానల్ కనిపిస్తుంది')"><span class="ico">◉</span> మీ ఛానల్</button>
+<button class="navitem" onclick="toast('లైబ్రరీ త్వరలో')"><span class="ico">▤</span> లైబ్రరీ</button>
+<button class="navitem" onclick="toast('చరిత్ర త్వరలో')"><span class="ico">◷</span> చూసిన వీడియోలు</button>
+<hr><small>EXPLORE INDIA</small>
+<button class="navitem" onclick="filterCategory('తెలుగు')"><span class="ico">🇮🇳</span> తెలుగు</button>
+<button class="navitem" onclick="filterCategory('Music')"><span class="ico">♫</span> సంగీతం</button>
+<button class="navitem" onclick="filterCategory('Comedy')"><span class="ico">☻</span> కామెడీ</button>
+</aside>
+<main>
+<div class="tabs">
+<button class="chip selected" onclick="filterCategory('All',this)">అన్నీ</button><button class="chip" onclick="filterCategory('తెలుగు',this)">తెలుగు</button><button class="chip" onclick="filterCategory('Comedy',this)">కామెడీ</button><button class="chip" onclick="filterCategory('Music',this)">సంగీతం</button><button class="chip" onclick="filterCategory('Gaming',this)">గేమింగ్</button><button class="chip" onclick="filterCategory('News',this)">వార్తలు</button><button class="chip" onclick="filterCategory('Travel',this)">ప్రయాణం</button><button class="chip" onclick="filterCategory('Education',this)">విద్య</button>
+</div>
+<section class="hero"><div class="hero-copy"><h1>India<span>All</span></h1><p>India's Own Video Platform</p><button class="cta" onclick="toast('IndiaAllకు స్వాగతం!')">Watch • Create • Share</button></div><div class="hero-art">🇮🇳 ▶</div></section>
+<div class="section-head"><h2>🇮🇳 Shorts</h2><button class="see" onclick="toast('Shorts విభాగం త్వరలో')">అన్నీ చూడండి →</button></div>
+<section class="shorts" id="shorts">
+<div class="short" data-cat="Comedy తెలుగు"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=420&h=700&fit=crop" alt="చిన్నారి నవ్వు"><strong>చిన్నారి సరదా క్షణాలు 😄</strong><small>IndiaAll Kids • 1.2K views</small></div>
+<div class="short" data-cat="తెలుగు"><img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=420&h=700&fit=crop" alt="పెంపుడు కుక్క"><strong>మన ఫ్రెండ్ ఎంత క్యూట్‌గా ఉన్నాడో!</strong><small>Pet World • 856 views</small></div>
+<div class="short" data-cat="Comedy"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=420&h=700&fit=crop" alt="పోర్ట్రెయిట్"><strong>ఈ రోజు నవ్వకుండా ఉండలేరు!</strong><small>Fun India • 743 views</small></div>
+<div class="short" data-cat="Travel"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=420&h=700&fit=crop" alt="ప్రకృతి"><strong>మన భారతదేశ అందాలు 🇮🇳</strong><small>Travel India • 679 views</small></div>
+</section>
+<div class="section-head"><h2>మీ కోసం వీడియోలు</h2><button class="see" onclick="toast('మరిన్ని వీడియోలు త్వరలో')">మరిన్ని →</button></div>
+<section class="grid" id="videos">
+<article class="video" data-cat="Comedy తెలుగు"><div class="thumb"><img src="https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=900&h=506&fit=crop" alt="కామెడీ వీడియో"><span class="duration">08:24</span></div><div class="meta"><img class="channelpic" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt=""><div><p class="vtitle">మామా – అల్లుడు కామెడీ | Telugu Funny Story</p><div class="details">IndiaAll Comedy ✓<br>2.1K views • 2 days ago</div></div></div></article>
+<article class="video" data-cat="Travel తెలుగు"><div class="thumb"><img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=900&h=506&fit=crop" alt="భారతదేశ ప్రయాణం"><span class="duration">10:12</span></div><div class="meta"><img class="channelpic" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" alt=""><div><p class="vtitle">భారతదేశ అందమైన ప్రదేశాలు | Travel India</p><div class="details">IndiaAll Travel ✓<br>18K views • 1 week ago</div></div></div></article>
+<article class="video" data-cat="Music"><div class="thumb"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900&h=506&fit=crop" alt="సంగీతం"><span class="duration">05:42</span></div><div class="meta"><img class="channelpic" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop" alt=""><div><p class="vtitle">తెలుగు మ్యూజిక్ & పాటలు | Music India</p><div class="details">IndiaAll Music ✓<br>9.4K views • 3 days ago</div></div></div></article>
+<article class="video" data-cat="Gaming"><div class="thumb"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&h=506&fit=crop" alt="గేమింగ్"><span class="duration">14:06</span></div><div class="meta"><img class="channelpic" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop" alt=""><div><p class="vtitle">కొత్త గేమింగ్ ఛాలెంజ్ | Telugu Gaming</p><div class="details">IndiaAll Gaming ✓<br>5.6K views • 5 days ago</div></div></div></article>
+<article class="video" data-cat="News"><div class="thumb"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&h=506&fit=crop" alt="వార్తలు"><span class="duration">06:18</span></div><div class="meta"><img class="channelpic" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt=""><div><p class="vtitle">ఈ రోజు ముఖ్యమైన వార్తలు | India Updates</p><div class="details">IndiaAll News ✓<br>12K views • 1 day ago</div></div></div></article>
+<article class="video" data-cat="Education తెలుగు"><div class="thumb"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&h=506&fit=crop" alt="విద్య"><span class="duration">12:30</span></div><div class="meta"><img class="channelpic" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" alt=""><div><p class="vtitle">మొబైల్‌తో కొత్త విషయాలు నేర్చుకోండి</p><div class="details">IndiaAll Learning ✓<br>3.2K views • 4 days ago</div></div></div></article>
+</section>
+<section class="creator"><div><h3>మీ సొంత ఛానల్ ప్రారంభించండి</h3><p>మీ వీడియోలను భారతదేశంతో పంచుకోండి.</p></div><button onclick="toast('ఛానల్ సృష్టించడానికి లాగిన్ వ్యవస్థ అవసరం')">Get Started →</button></section>
+</main></div>
+<nav class="mobilebar"><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>హోమ్</button><button onclick="toast('Shorts త్వరలో')"><b>▶</b>Shorts</button><button class="plus" onclick="toast('వీడియో అప్‌లోడ్ సదుపాయం త్వరలో')">＋</button><button onclick="toast('Subscriptions త్వరలో')"><b>▣</b>సబ్‌స్క్రిప్షన్స్</button><button onclick="toast('లైబ్రరీ త్వరలో')"><b>▤</b>లైబ్రరీ</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2400)}
+function setNav(el){document.querySelectorAll('.side .navitem').forEach(x=>x.classList.remove('active'));el.classList.add('active');toast(el.textContent.trim()+' విభాగం')}
+function filterCategory(cat,btn){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));if(btn)btn.classList.add('selected');document.querySelectorAll('#videos .video').forEach(v=>v.style.display=(cat==='All'||v.dataset.cat.includes(cat))?'':'none');document.querySelectorAll('#shorts .short').forEach(v=>v.style.display=(cat==='All'||v.dataset.cat.includes(cat))?'':'none')}
+function searchVideos(){const q=document.getElementById('search').value.toLowerCase().trim();let count=0;document.querySelectorAll('#videos .video').forEach(v=>{const show=!q||v.innerText.toLowerCase().includes(q);v.style.display=show?'':'none';if(show)count++});document.querySelectorAll('#shorts .short').forEach(v=>v.style.display=!q||v.innerText.toLowerCase().includes(q)?'':'none');toast(q?count+' వీడియోలు కనిపించాయి':'అన్ని వీడియోలు చూపిస్తున్నాం')}
+</script>
+</body></html>
